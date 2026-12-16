@@ -44,7 +44,7 @@ module board_gpio_mmio(
     assign ledg_write = mem_write && (addr == BOARD_LEDG_ADDR);
     assign ledr_read = mem_read && (addr == BOARD_LEDR_ADDR);
     assign ledg_read = mem_read && (addr == BOARD_LEDG_ADDR);
-    // CPU 读 0x10002008 时，mem_read = 1 且地址匹配，只有 sw_read 为 1。
+    // CPU 读 0x10002008 时，mem_read = 1 且地址匹配，只有 sw_read 为 1。至此，CPU 的读取请求已经精确定位到了拨码开关。
     assign sw_read = mem_read && (addr == BOARD_SW_ADDR);
     assign key_read = mem_read && (addr == BOARD_KEY_ADDR);
 
@@ -76,7 +76,7 @@ module board_gpio_mmio(
             dout = {23'b0, ledg_out};
         end else if (sw_read) begin
             // 大括号表示位拼接。高 14 位补 0，低 18 位保留开关状态，SW0 对应 dout[0]。
-            // 若只打开 SW5 和 SW0，读回 32 + 1 = 33（0x00000021）。
+            // 若只打开 SW5 和 SW0，sw_in = 18'b000000000000100001; 读回 32 + 1 = 33（0x00000021）。
             dout = {14'b0, sw_in};
         end else if (key_read) begin
             // 按键低电平有效。四个按键都松开且输入稳定时，低 4 位为 1111，读回 0x0000000F。
