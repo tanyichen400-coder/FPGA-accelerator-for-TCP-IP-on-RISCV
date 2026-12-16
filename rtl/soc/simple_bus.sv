@@ -16,7 +16,7 @@
 //
 // Writes to unmapped addresses are ignored. Reads from unmapped addresses
 // return zero. The optional warning below is simulation debug only.
-// 读开关的信号路径  CPU 给出地址 → 选中 GPIO → 发出读使能 → 选回开关值。
+// 读开关的信号路径  CPU 给出地址 → 选中 GPIO → 发出读使能 → 选回开关值。（定义总线接口）
 module simple_bus(
     input clk,
     input rst_n,
